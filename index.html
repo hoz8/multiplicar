@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nata+Sans:wght@100..900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  
+  
+  
+
+  <title>Practica Multiplicación</title>
+
+
+  
+  
+  
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Nata Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 50px;
+}
+
+.container {
+  background-color: rgb(243,248,255);
+  padding: 20px;
+  padding-top: 60px;
+  border-radius: 10px;
+  width: 800px;
+  text-align: center;
+  position: relative;
+  min-height: 80vh;
+}
+
+.score {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 14px;
+}
+
+.llevo {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 14px;
+}
+
+
+.barratiempo {
+  width: 75%;
+  height: 30px;
+  border-radius: 5px;
+  background-color: #ddd;
+  margin: 0 auto;
+}
+.barrarelleno {
+  width: 100%;
+  height: 100%;
+  background-color: green;
+  border-radius: 4px;
+  transition: width 0s, background-color 0.1s;
+}
+#multi {
+  font-size: 3.5em;
+  font-weight: 700;
+  margin-top: 30px;
+}
+#resul {
+  margin-top: 30px;
+  padding: 0px;
+  font-size: 3em;
+  width: 100px;
+  text-align: center;
+  border-radius: 5px;
+  border: 1px solid black;
+  caret-color: transparent;
+  font-family:"Nata Sans";
+  height: 70px; /* Ajusta según el tamaño */
+    line-height: 70px; /* Igual que el height */
+}
+#respuesta {
+  font-size: 1.5em;
+  margin-top: 30px;
+  font-weight: 600;
+  height: 20px;
+  margin-bottom: 30px;
+}
+
+#corri,
+#equii {
+  font-size: 1.5em;
+}
+#corri {
+  margin-bottom: 10px;
+}
+#equii {
+  margin-bottom: 30px;
+}
+
+#pb {
+  width: 75%;
+  display: inline-block;
+  mardin: 0 auto;
+  height: 25px;
+  background-color: red;
+  border-radius: 5px;
+}
+#wend {
+  background-color: green;
+  height: 100%;
+  border-radius: 5px 0 0 5px;
+}
+#parte2 {
+  display: none;
+}
+
+#parte1 {
+    display:none;
+}
+
+.boton {
+  color: white;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: navy;
+  width: 150px;
+  margin: 0 auto;
+  font-size: 1.2em;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+
+#prom {
+font-size:1.25em; margin:0 auto;margin-top:20px;
+}
+
+.cuanta {font-size:1.25em;}
+#cuantas {width:60px;padding:5px;border-radius:5px;font-size:1.25em;text-align:center;font-family:"Nata Sans";}
+
+
+/* Chrome, Safari, Edge */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+
+th, td {
+  padding: 8px;
+}
+</style>
+
+  
+  
+  
+</head>
+
+<body>
+  <div class="container">
+  <div id="parte0">
+      <div class="cuanta">¿Cuántas? <input type="text" id="cuantas"></div>
+      <div class="boton" onclick=reinicia()>Iniciar</div>
+  </div>      
+      
+      
+  <div id="parte1">
+    <div class="score">Correctas: <span id="corr">0</span>&nbsp;&nbsp;Equivocadas: <span id="equi">0</span></div>
+    <div class="llevo"><span id="avance"></span></div>
+
+    <div class="barratiempo">
+      <div class="barrarelleno"></div>
+    </div>
+
+    <div id="multi"></div>
+
+    <input type="number" id="resul">
+
+    <div id="respuesta"></div>
+
+  </div>
+
+  <div id="parte2">
+    <div id="corri">Correctas: 30 (20%)</div>
+    <div id="equii">Correctas: 30 (20%)</div>
+
+    <div id="pb">
+      <div id="wend" style="width: 40%;"></div>
+    </div>
+    
+    <div id="prom"></div>
+
+    <div class="boton" onclick="reinicia()" style="margin-bottom:30px;">Reiniciar</div>
+    
+<table id="resulmul" border="0" style="margin:0 auto;border-collapse: collapse; text-align:center;">
+    <tr>
+        <th>Operación</th>
+        <th>Resultado</th>
+    </tr>
+</table>
+
+  </div>
+
+</div>
+  
+<script id="rendered-js" >
+var tiempo=0;
+let animacionActiva = null;
+var buenas = 0;
+var malas = 0;
+//multiplicar();
+var mult1;
+var mult2;
+var progreso;
+let usados = [];
+var tiempofuera;
+var cuantas;
+let respum = [];
+
+function multiplicar() {
+    const min = 2;
+    const max = 9;
+    do {
+        mult1 = Math.floor(Math.random() * (max - min + 1)) + min;
+        mult2 = Math.floor(Math.random() * (max - min + 1)) + min;    
+        clave = parseInt(`${mult1}${mult2}`); 
+    } while (usados.includes(clave));
+    usados.push(clave);
+    document.getElementById("multi").innerHTML = mult1 + " x " + mult2;
+    document.getElementById("avance").innerHTML = parseInt(buenas+malas+1)+"/"+cuantas;
+}
+
+function comienza() {
+  if (animacionActiva) {
+    cancelAnimationFrame(animacionActiva);
+  }
+
+  const barra = document.querySelector(".barrarelleno");
+  barra.style.backgroundColor = "green";
+  const duracion = 9000; // 5 segundos
+  const inicio = performance.now();
+  function frame(time) {
+    const transcurrido = time - inicio;
+    progreso = Math.min(transcurrido / duracion, 1); // de 0 a 1
+    if (progreso > 0.5) {
+      barra.style.backgroundColor = "orange";
+    }
+    if (progreso > 0.75) {
+      barra.style.backgroundColor = "red";
+    }
+    barra.style.width = 100 - progreso * 100 + "%";
+    if (progreso < 1) {
+      animacionActiva = requestAnimationFrame(frame);
+    } else {
+      // Aquí se ejecuta cuando llega al final
+      miFuncion();
+    }
+  }
+  animacionActiva = requestAnimationFrame(frame);
+}
+
+document.getElementById("resul").addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    miFuncion();
+  }
+});
+
+function miFuncion() {
+    
+  cancelAnimationFrame(animacionActiva);
+  animacionActiva = null;
+  
+  respum.push(parseInt(document.getElementById("resul").value));
+  
+  if (parseInt(document.getElementById("resul").value) == mult1 * mult2) {
+    tiempo=tiempo+progreso*9000;
+    buenas++;
+    document.getElementById("corr").innerHTML = buenas;
+    document.getElementById("respuesta").style.color = "green";
+    document.getElementById("respuesta").innerHTML = "Correcto";
+    tiempofuera=1000;
+  } else {
+    malas++;
+    document.getElementById("equi").innerHTML = malas;
+    document.getElementById("respuesta").style.color = "red";
+    document.getElementById("respuesta").innerHTML = "Equivocado &rarr; " + mult1 * mult2;
+    tiempofuera=2500;
+  }
+
+  
+  if (buenas + malas < cuantas) {
+    setTimeout(function () {
+      document.getElementById("resul").value = "";
+      document.getElementById("respuesta").innerHTML = "";
+      multiplicar();
+      comienza();
+    }, tiempofuera);
+  } else {
+    setTimeout(function () {
+      let porbue = Math.round((100 * buenas) / (buenas + malas));
+      let pormal = Math.round((100 * malas) / (buenas + malas));
+      var prom=tiempo/(buenas*1000);
+      document.getElementById("corri").innerHTML = "Correctas: " + buenas + " (" + porbue + "%)";
+      document.getElementById("equii").innerHTML = "Equivocadas: " + malas + " (" + pormal + "%)";
+      document.getElementById("prom").innerHTML = "Tiempo promedio correctas: "+prom.toFixed(2)+" s";
+      document.getElementById("wend").style.width = porbue + "%";
+      document.getElementById("parte1").style.display = "none";
+      document.getElementById("parte2").style.display = "initial";
+      
+      
+      let tabla = document.getElementById("resulmul");
+
+    usados.forEach((num, i) => {
+    let dig1 = Math.floor(num / 10); // primer dígito
+    let dig2 = num % 10;             // segundo dígito
+    let correcto = dig1 * dig2;      // resultado real
+    let respuesta = respum[i];
+
+    let fila = document.createElement("tr");
+
+    // celda operación
+    let tdOperacion = document.createElement("td");
+    tdOperacion.textContent = `${dig1} x ${dig2}`;
+    fila.appendChild(tdOperacion);
+
+    // celda resultado
+    let tdResultado = document.createElement("td");
+    if (respuesta === correcto) {
+        tdResultado.innerHTML = `${respuesta} ✅`;
+        tdResultado.style.color = "green";
+    } else {
+        tdResultado.innerHTML = `${respuesta} ❌ (correcto: ${correcto})`;
+        tdResultado.style.color = "red";
+    }
+    fila.appendChild(tdResultado);
+
+    tabla.appendChild(fila);
+});
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    }, tiempofuera);
+  }
+}
+
+function reinicia() {
+  document.getElementById("parte0").style.display = "none";    
+  document.getElementById("parte1").style.display = "initial";
+  document.getElementById("parte2").style.display = "none";
+  buenas = 0;
+  malas = 0;
+  tiempo=0;
+  cuantas=document.getElementById("cuantas").value;
+  document.getElementById("resul").value = "";
+  document.getElementById("respuesta").innerHTML = "";
+  document.getElementById("corr").innerHTML = "0"; 
+  document.getElementById("equi").innerHTML = "0";
+  multiplicar();
+  comienza();
+  document.getElementById("resul").focus();
+}
+    </script>
+
+  
+
+<script type="text/javascript" src="/unprotected/back_to_spaceship.js?hash=4975d460e508829e8fb64d3962bc44ad35f3a95a"></script>
+
+</body>
+
+</html>
