@@ -178,7 +178,7 @@ th, td {
 <body>
   <div class="container">
   <div id="parte0">
-      <div class="cuanta">¿Cuántas? <input type="text" id="cuantas"></div>
+      <div class="cuanta">¿Cuántas Multiplicaciones? <input type="text" id="cuantas"></div>
       <div class="boton" onclick=reinicia()>Iniciar</div>
   </div>      
       
@@ -256,7 +256,7 @@ function comienza() {
 
   const barra = document.querySelector(".barrarelleno");
   barra.style.backgroundColor = "green";
-  const duracion = 9000; // 5 segundos
+  const duracion = 10000; // 5 segundos
   const inicio = performance.now();
   function frame(time) {
     const transcurrido = time - inicio;
